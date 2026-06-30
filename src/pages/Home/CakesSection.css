@@ -1,0 +1,136 @@
+.cakes {
+  background: var(--color-paper);
+}
+
+.cakes__layout {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: var(--space-11);
+  align-items: start;
+}
+
+/* Intro */
+.cakes__heading {
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: var(--weight-extrabold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  color: var(--color-ink-strong);
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.cakes__desc {
+  font-size: var(--text-base);
+  color: var(--color-ink-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 40ch;
+  margin-bottom: var(--space-7);
+}
+
+/* Enquiry card */
+.cakes__enquiry {
+  display: flex;
+  gap: var(--space-4);
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+}
+
+.cakes__enquiry-bookmark {
+  flex-shrink: 0;
+  color: var(--color-brand);
+  padding-top: 2px;
+}
+
+.cakes__enquiry-label {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink);
+  margin-bottom: var(--space-2);
+}
+
+.cakes__enquiry-text {
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+  line-height: var(--leading-relaxed);
+  margin-bottom: var(--space-4);
+}
+
+.cakes__enquiry-text a {
+  color: var(--color-brand-hover);
+  text-decoration: underline;
+  text-decoration-color: var(--color-brand-medium);
+  text-underline-offset: 2px;
+}
+
+.cakes__enquiry-actions {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* Cake list */
+.cakes__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.cake-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.cake-row:first-child { border-top: 1px solid var(--color-line); }
+
+.cake-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.cake-row__name {
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  color: var(--color-ink-strong);
+  margin-bottom: var(--space-1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cake-row__desc {
+  font-size: var(--text-sm);
+  color: var(--color-ink-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.cake-row__price {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-extrabold);
+  color: var(--color-ink);
+  letter-spacing: var(--tracking-tight);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.cakes__note {
+  font-size: var(--text-xs);
+  color: var(--color-muted);
+  margin-top: var(--space-4);
+  line-height: var(--leading-relaxed);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .cakes__layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-9);
+  }
+}
