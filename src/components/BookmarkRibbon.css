@@ -1,0 +1,25 @@
+/* ── The reading ribbon ── */
+
+.ribbon {
+  position: fixed;
+  top: 0;
+  right: clamp(10px, 1.6vw, 22px);
+  bottom: 0;
+  width: 12px;
+  z-index: var(--z-sticky);
+  pointer-events: none;
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .ribbon { display: block; }
+}
+
+.ribbon__fill {
+  width: 100%;
+  background: var(--color-brand);
+  /* the bookmark's V-notch rides at the ribbon's end */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 7px), 0 100%);
+  box-shadow: 0 2px 10px rgb(39 182 213 / 0.4);
+  min-height: 14px;
+}

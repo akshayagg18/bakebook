@@ -1,25 +1,24 @@
-import { Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
-import Home from './pages/Home/Home'
-import MenuPage from './pages/Menu/MenuPage'
-
-function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
-  return null
-}
+import BookmarkRibbon from './components/BookmarkRibbon'
+import Film from './sections/Film'
+import World from './sections/World'
+import Cakes from './sections/Cakes'
+import TheMenu from './sections/TheMenu'
+import Visit from './sections/Visit'
 
 export default function App() {
   return (
     <>
-      <ScrollToTop />
+      <BookmarkRibbon />
       <Nav />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/menu" element={<MenuPage />} />
-      </Routes>
+      <main id="main-content">
+        <Film />
+        <World />
+        <Cakes />
+        <TheMenu />
+        <Visit />
+      </main>
       <Footer />
     </>
   )

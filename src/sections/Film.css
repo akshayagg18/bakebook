@@ -1,0 +1,190 @@
+/* ── The scroll film ── */
+
+.film {
+  height: 520vh;
+  background: var(--color-night);
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .film { height: 460vh; }
+}
+
+.film__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.film__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: var(--color-night);
+}
+
+/* soft vignette so type stays readable over warm footage */
+.film__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(20 16 12 / 0.55) 0%, transparent 34%),
+    linear-gradient(to bottom, rgb(20 16 12 / 0.42) 0%, transparent 26%);
+}
+
+/* ── Cover ── */
+.film__cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--gutter);
+  color: var(--color-on-night);
+}
+
+.film__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--kraft-glow);
+  text-shadow: 0 1px 12px rgb(20 16 12 / 0.6);
+}
+
+.film__wordmark {
+  font-size: var(--text-display-xl);
+  color: #fff;
+  margin-top: var(--space-4);
+  display: flex;
+  overflow: hidden;
+  text-shadow: 0 4px 40px rgb(20 16 12 / 0.55);
+}
+
+.film__wordmark span { display: inline-block; }
+
+.film__tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  color: var(--kraft-glow);
+  margin-top: var(--space-3);
+  text-shadow: 0 2px 18px rgb(20 16 12 / 0.65);
+}
+
+.film__tagline em {
+  font-style: italic;
+  color: var(--brand-200);
+}
+
+.film__cue {
+  position: absolute;
+  bottom: clamp(1.5rem, 4vh, 3rem);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.film__cue-text {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: rgb(246 241 232 / 0.75);
+}
+
+/* ── Chapters ── */
+.film__chapter {
+  position: absolute;
+  bottom: clamp(3rem, 10vh, 6rem);
+  max-width: min(30rem, 82vw);
+  color: var(--color-on-night);
+}
+
+.film__chapter--left { left: clamp(1.25rem, 7vw, 7rem); }
+.film__chapter--right {
+  right: clamp(1.25rem, 7vw, 7rem);
+  text-align: right;
+}
+
+.film__chapter-title {
+  font-size: var(--text-chapter);
+  color: #fff;
+  text-shadow: 0 3px 30px rgb(20 16 12 / 0.6);
+}
+
+.film__chapter-copy {
+  margin-top: var(--space-3);
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  line-height: var(--leading-relaxed);
+  color: rgb(246 241 232 / 0.92);
+  text-shadow: 0 1px 14px rgb(20 16 12 / 0.8);
+}
+
+.film__chapter-copy strong { color: #fff; }
+
+.film__chapter-cta {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 640px) {
+  .film__chapter,
+  .film__chapter--left,
+  .film__chapter--right {
+    left: var(--gutter);
+    right: var(--gutter);
+    max-width: none;
+    text-align: left;
+    bottom: clamp(2.5rem, 8vh, 4rem);
+  }
+}
+
+/* ── Static fallback (reduced motion) ── */
+.film-static {
+  background: var(--color-night);
+  color: var(--color-on-night);
+}
+
+.film-static__media img {
+  width: 100%;
+  height: min(62vh, 620px);
+  object-fit: cover;
+}
+
+.film-static__body {
+  padding-block: var(--space-9) var(--space-11);
+}
+
+.film-static__title {
+  font-size: var(--text-display-lg);
+  color: #fff;
+  margin-top: var(--space-4);
+  max-width: 14ch;
+}
+
+.film-static__title em { color: var(--brand-200); }
+
+.film-static__copy {
+  margin-top: var(--space-5);
+  max-width: 52ch;
+  line-height: var(--leading-relaxed);
+  color: var(--color-on-night-dim);
+  font-size: var(--text-lg);
+}
+
+.film-static__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}

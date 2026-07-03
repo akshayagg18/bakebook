@@ -1,0 +1,107 @@
+/* ── The index — editorial contents list ── */
+
+.world {
+  background: var(--color-surface);
+  position: relative;
+}
+
+.world__heading {
+  font-size: var(--text-display);
+  color: var(--color-ink-strong);
+  margin-top: var(--space-5);
+  max-width: 18ch;
+}
+
+.world__list {
+  margin-top: var(--space-9);
+  border-top: 1px solid var(--color-line);
+}
+
+.world__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--color-line);
+  transition: padding-left var(--duration-slow) var(--ease-standard);
+}
+
+.world__row-no {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-brand);
+  min-width: 2.2rem;
+}
+
+.world__row-title {
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  color: var(--color-ink-strong);
+  transition: color var(--duration-normal) var(--ease-standard),
+              font-style var(--duration-normal) var(--ease-standard);
+}
+
+.world__row-note {
+  margin-top: var(--space-2);
+  color: var(--color-ink-secondary);
+  line-height: var(--leading-relaxed);
+  max-width: 58ch;
+}
+
+.world__row-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+/* desktop: rows indent + italicise on hover, cursor peek takes over */
+@media (hover: hover) and (pointer: fine) and (min-width: 961px) {
+  .world__row-thumb { display: none; }
+
+  .world__row.is-active { padding-left: var(--space-5); }
+
+  .world__row.is-active .world__row-title {
+    font-style: italic;
+    color: var(--color-brand-active);
+  }
+}
+
+.world__peek {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-raised);
+  pointer-events: none;
+  margin-left: 28px;
+  margin-top: -110px;
+  display: none;
+}
+
+.world__peek img {
+  width: 240px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  border: 4px solid #fff;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 961px) {
+  .world__peek { display: block; }
+}
+
+@media (max-width: 640px) {
+  .world__row {
+    grid-template-columns: auto 1fr;
+  }
+  .world__row-thumb {
+    grid-column: 2;
+    width: 100%;
+    height: 140px;
+    order: -1;
+    margin-bottom: var(--space-2);
+  }
+  .world__row-no { align-self: start; padding-top: 0.4rem; }
+}

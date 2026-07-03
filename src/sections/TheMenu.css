@@ -1,0 +1,71 @@
+/* ── The living menu — dark interlude ── */
+
+.themenu {
+  background: var(--color-night);
+  color: var(--color-on-night);
+  padding-block: var(--space-6);
+  overflow: hidden;
+}
+
+.themenu__inner {
+  text-align: center;
+  padding-block: var(--space-10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.themenu__heading {
+  font-size: var(--text-display);
+  color: #fff;
+  margin-top: var(--space-5);
+  max-width: 16ch;
+}
+
+.themenu__heading em { color: var(--brand-200); }
+
+.themenu__copy {
+  margin-top: var(--space-5);
+  max-width: 54ch;
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+  color: var(--color-on-night-dim);
+}
+
+.themenu__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-7);
+}
+
+.themenu__call { color: var(--color-on-night); }
+
+.themenu__badges {
+  margin-top: var(--space-6);
+}
+
+/* drifting words */
+.themenu__drift {
+  overflow: hidden;
+  border-block: 1px solid rgb(246 241 232 / 0.12);
+  padding-block: var(--space-3);
+}
+
+.themenu__drift-track {
+  display: flex;
+  gap: var(--space-6);
+  width: max-content;
+}
+
+.themenu__drift-word {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--text-xl);
+  color: rgb(246 241 232 / 0.4);
+}
